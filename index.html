@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BarberShop — Sistema de Agendamentos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <h1>BarberShop Pro</h1>
+      <p>Controle de Agendamentos e Atendimentos</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 id="form-titulo">Novo Agendamento</h2>
+      <div id="mensagem" class="mensagem oculto"></div>
+
+      <form id="form-agendamento">
+        <input type="hidden" id="agendamento-id">
+
+        <div class="grid-form">
+          <div class="campo">
+            <label for="cliente">Nome do Cliente *</label>
+            <input type="text" id="cliente" placeholder="Ex.: João Silva" required>
+          </div>
+
+          <div class="campo">
+            <label for="telefone">WhatsApp / Telefone *</label>
+            <input type="tel" id="telefone" placeholder="Ex.: (87) 99999-0000" required>
+          </div>
+
+          <div class="campo">
+            <label for="servico">Serviço *</label>
+            <select id="servico" required>
+              <option value="">Selecione...</option>
+              <option value="Corte Social">Corte Social — R$ 30,00</option>
+              <option value="Corte Degradê">Corte Degradê — R$ 35,00</option>
+              <option value="Barba Completa">Barba Completa — R$ 25,00</option>
+              <option value="Combo Corte + Barba">Combo Corte + Barba — R$ 50,00</option>
+              <option value="Sobrancelha">Sobrancelha — R$ 15,00</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="barbeiro">Barbeiro *</label>
+            <select id="barbeiro" required>
+              <option value="">Selecione...</option>
+              <option value="Carlos">Carlos</option>
+              <option value="Rafael">Rafael</option>
+              <option value="Lucas">Lucas</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="data_agendamento">Data *</label>
+            <input type="date" id="data_agendamento" required>
+          </div>
+
+          <div class="campo">
+            <label for="horario">Horário *</label>
+            <input type="time" id="horario" required>
+          </div>
+
+          <div class="campo">
+            <label for="status">Status do Atendimento *</label>
+            <select id="status" required>
+              <option value="Agendado">Agendado</option>
+              <option value="Concluído">Concluído</option>
+              <option value="Cancelado">Cancelado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="acoes-form">
+          <button type="submit" id="btn-salvar" class="btn-primario">Cadastrar Agendamento</button>
+          <button type="button" id="btn-cancelar" class="btn-secundario oculto">Cancelar Edição</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="cabecalho-tabela">
+        <h2>Agendamentos Registrados</h2>
+        <button type="button" id="btn-atualizar" class="btn-secundario">Atualizar Lista</button>
+      </div>
+
+      <div class="tabela-responsiva">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Telefone</th>
+              <th>Serviço</th>
+              <th>Barbeiro</th>
+              <th>Data / Hora</th>
+              <th>Status</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-corpo">
+            <tr>
+              <td colspan="7" class="centro">Carregando agendamentos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
