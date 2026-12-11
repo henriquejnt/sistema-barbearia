@@ -1,5 +1,5 @@
 <?php
-define('SUPABASE_URL', 'https://ofunsjqjaycdoufsqtyp.supabase.co/rest/v1/');
+define('SUPABASE_URL', 'https://ofunsjqjaycdoufsqtyp.supabase.co');
 define('SUPABASE_KEY', 'sb_publishable_4mUxM98DI5f6KaEqrI4Lqw_r840fKv5');
 
 function supabaseRequest($method, $endpoint, $payload = null) {
